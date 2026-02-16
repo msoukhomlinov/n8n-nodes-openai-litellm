@@ -25,7 +25,7 @@ export class LmChatOpenAiLitellm implements INodeType {
         name: 'lmChatOpenAiLitellm',
         icon: { light: 'file:LmChatOpenAiWithLitellmLight.icon.svg', dark: 'file:LmChatOpenAiWithLitellmDark.icon.svg' },
         group: ['transform'],
-        version: [1, 1.1, 1.2],
+        version: [1, 2, 3],
         description: 'For advanced usage with an AI chain and structured JSON metadata',
         defaults: {
             name: 'OpenAI Chat Model with LiteLLM',
@@ -174,7 +174,7 @@ export class LmChatOpenAiLitellm implements INodeType {
                 default: '',
                 displayOptions: {
                     hide: {
-                        '@version': [{ _cnd: { gte: 1.2 } }],
+                        '@version': [{ _cnd: { gte: 3 } }],
                     },
                 },
             },
@@ -205,7 +205,7 @@ export class LmChatOpenAiLitellm implements INodeType {
                 description: 'The model. Choose from the list, or specify an ID.',
                 displayOptions: {
                     hide: {
-                        '@version': [{ _cnd: { lte: 1.1 } }],
+                        '@version': [{ _cnd: { lte: 2 } }],
                     },
                 },
             },
@@ -237,7 +237,7 @@ export class LmChatOpenAiLitellm implements INodeType {
                         type: 'string',
                         displayOptions: {
                             hide: {
-                                '@version': [{ _cnd: { gte: 1.1 } }],
+                                '@version': [{ _cnd: { gte: 2 } }],
                             },
                         },
                     },
@@ -397,7 +397,7 @@ export class LmChatOpenAiLitellm implements INodeType {
 
         const version = this.getNode().typeVersion;
         const modelName =
-            version >= 1.2
+            version >= 3
                 ? (this.getNodeParameter('model.value', itemIndex) as string)
                 : (this.getNodeParameter('model', itemIndex) as string);
 
